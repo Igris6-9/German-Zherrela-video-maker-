@@ -49,7 +49,7 @@ Same Wi-Fi par PC ka IP lagao: `http://<PC-IP>:8000` (PC mein `python3 -m http.s
 
 ## 📲 Android APK (Phone mein Install Karo — 100% FREE)
 
-App ka Android version **Capacitor** se bana hai (WebView app, poora app APK ke andar офлайн chalega):
+App ka Android version **Capacitor** se bana hai (WebView app, poora app APK ke andar offline chalega):
 
 1. **APK download karo:** Repo ke **Actions** tab → "Build Android APK (FREE)" workflow → `zherrela-studio-apk` artifact download karo, uske andar `app-debug.apk` milega. (Ya maintainer dwara di gayi `Zherrela-Studio.apk` file.)
 2. **Phone mein install karo:** APK open karo → "Install" → agar poochhe toh **Settings → "Install via unknown apps" allow** karo.
