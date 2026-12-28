@@ -474,7 +474,10 @@ async function ensureSceneImages(){
     const img=await loadImageEl(url,15000);
     if(img){ sc.img=img; sc.url=url; }
   }
-  return scenes.some(s=>s.img);
+  if(!scenes.some(s=>s.img)){
+    setStatus('⚠️ Internet/images nahi mili — koi baat nahi! Colorful background ke saath video ban jayegi. Internet ho toh AI images aur acchi aayengi.');
+  }
+  return true; // images na hon toh bhi video bane (gradient scenes) — mobile/offline friendly
 }
 async function startPlayback(record){
   if(isPlaying) return;
@@ -499,9 +502,21 @@ async function startPlayback(record){
   const useMic=$('micCheck').checked;
   try{
     const audioStream=await setupAudio(mood,useMic,record);
-    const vStream=canvas.captureStream(30);
-    combinedStream=new MediaStream([...vStream.getVideoTracks(),...audioStream.getAudioTracks()]);
-  }catch(e){ /* audio fail toh video-only */ }
+    if(actx && actx.state==='suspended'){ try{ await actx.resume(); }catch(e2){} }
+    if(record){
+      if(typeof canvas.captureStream!=='function') throw new Error('captureStream-not-supported');
+      const vStream=canvas.captureStream(30);
+      combinedStream=new MediaStream([...vStream.getVideoTracks(),...audioStream.getAudioTracks()]);
+    }
+  }catch(e){
+    if(record && e && e.message==='captureStream-not-supported'){
+      isPlaying=false; session++;
+      resetPlayUI(); stopAudio();
+      setStatus('⚠️ Is browser mein video recording support nahi hai. Android par Chrome se kholo, ya 📲 APK install karke banao — wahan 100% chalega!');
+      return;
+    }
+    /* audio fail toh video-only */
+  }
 
   if(record){
     const mime=pickMime();
@@ -535,10 +550,14 @@ async function startPlayback(record){
   requestAnimationFrame(loop);
   window.__currentRecorder=recorder;
 }
+function resetPlayUI(){
+  $('btnPreview').disabled=false; $('btnRender').disabled=false; $('btnStop').disabled=true;
+}
 function endPlayback(record,recorder){
   session++; // invalidate loop
   isPlaying=false;
-  $('btnPreview').disabled=false; $('btnRender').disabled=false; $('btnStop').disabled=true;
+  resetPlayUI();
+  if(window.__wakeLock){ window.__wakeLock.release().catch(()=>{}); window.__wakeLock=null; }
   stopAudio();
   if(record && recorder){
     if(recorder.state!=='inactive') recorder.stop();
@@ -623,6 +642,32 @@ function onRatioChange(){
 $('ratioSel').addEventListener('change',onRatioChange);
 $('channelInput').addEventListener('input',()=>drawFrameAt(0));
 scriptInput.addEventListener('change',()=>{ syncScenesFromScript(); drawFrameAt(0); });
+
+/* ---------- PWA INSTALL + OFFLINE (mobile par app jaisa chalega) ---------- */
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault(); deferredInstall=e;
+  const b=$('installBtn'); if(b) b.classList.remove('hidden');
+});
+(function(){
+  const b=$('installBtn'); if(!b) return;
+  b.addEventListener('click',async()=>{
+    if(deferredInstall){
+      deferredInstall.prompt();
+      try{ const {outcome}=await deferredInstall.userChoice; if(outcome==='accepted') b.classList.add('hidden'); }catch(e){}
+      deferredInstall=null;
+    }else{
+      alert('📲 App phone mein lagane ke liye:\n\n• Android (Chrome): menu ⋮ → "Install app" ya "Add to Home screen"\n• iPhone (Safari): Share ⬆️ → "Add to Home Screen"\n\n— ya —\n\nAndroid ke liye APK file download karke install karo (repo mein Zherrela-Studio.apk milega). Bilkul free hai! 🎉');
+    }
+  });
+  // iOS par install prompt event nahi aata, isliye button hamesha dikhao wahan
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone=window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
+  if(isIOS && !isStandalone) b.classList.remove('hidden');
+})();
+if(('serviceWorker' in navigator) && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+}
 
 /* ---------- INIT ---------- */
 (function init(){

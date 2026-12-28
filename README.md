@@ -47,6 +47,23 @@ Same Wi-Fi par PC ka IP lagao: `http://<PC-IP>:8000` (PC mein `python3 -m http.s
 3. **Style chuno** 🎨 + Size (Reels ke liye 9:16) + Music
 4. **"🎬 VIDEO BANAO"** dabao → video banega → **Download!** ✅
 
+## 📲 Android APK (Phone mein Install Karo — 100% FREE)
+
+App ka Android version **Capacitor** se bana hai (WebView app, poora app APK ke andar офлайн chalega):
+
+1. **APK download karo:** Repo ke **Actions** tab → "Build Android APK (FREE)" workflow → `zherrela-studio-apk` artifact download karo, uske andar `app-debug.apk` milega. (Ya maintainer dwara di gayi `Zherrela-Studio.apk` file.)
+2. **Phone mein install karo:** APK open karo → "Install" → agar poochhe toh **Settings → "Install via unknown apps" allow** karo.
+3. App home screen par **🎬 Zherrela Studio** icon ke saath lag jayega — bina Play Store ke!
+
+**Apna APK khud banao (dobara):**
+```bash
+npm install
+npm run build-apk   # JDK 17 + Android SDK chahiye (ya GitHub Actions auto-build dekh lo)
+```
+GitHub Actions pe push karte hi free runner APK bana kar artifact mein de deta hai — koi paisa nahi lagta.
+
+> 🍎 **iPhone users:** iOS par APK nahi chalta — Safari mein app kholo → Share ⬆️ → **"Add to Home Screen"** — bilkul app jaisa chalega!
+
 ## 💡 Tips
 
 - Chrome/Edge browser mein sabse best result (MP4 download supported)
