@@ -4,65 +4,47 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b14">
-<meta name="description" content="Zherrela Studio — Free Unlimited AI Video Maker. Cinematic, Anime, Cartoon, Horror, Neon aur har style mein video banao. Mobile aur PC dono par, bina watermark, bina sign-up, bilkul FREE.">
-<title>Zherrela Studio 🎬 | Free Unlimited Video Maker — Har Style Mein</title>
+<meta name="description" content="Zherrela Studio — Free Unlimited Video Maker. Mobile aur PC dono par, bina watermark, bina sign-up, bilkul FREE.">
+<title>Zherrela Studio 🎬 | Free Unlimited Video Maker</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Montserrat:wght@500;700;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ===== HEADER ===== -->
 <header class="topbar">
   <div class="logo">🎬 <span>Zherrela<em>Studio</em></span></div>
-  <nav class="topnav">
-    <a href="#studio">🎥 Studio</a>
-    <a href="#templates">🧩 Templates</a>
-    <a href="#styles">🎨 Styles</a>
-    <a href="#myvideos">📁 Meri Videos</a>
-    <a href="#faq">❓ FAQ</a>
-  </nav>
-  <a href="#studio" class="btn btn-grad btn-sm">🚀 Video Banao — FREE</a>
+  <button id="installBtn" class="btn btn-grad btn-sm hidden">📲 App Install Karo</button>
 </header>
 
-<!-- ===== HERO ===== -->
 <section class="hero">
   <div class="hero-badge">✨ 100% FREE • UNLIMITED • NO SIGN-UP • NO WATERMARK</div>
-  <h1>Claude + Gemini wale <span class="grad-text">saare video styles</span><br>ek hi app mein! 🎬</h1>
-  <p class="hero-sub">Topic likho → AI script banega → AI images aayengi → style chuno (Cinematic, Anime, Cartoon 3D, Horror, Neon, Romantic, Kids aur 12+ styles) → <b>ek click mein video download!</b> Mobile 📱 aur PC 💻 dono par chalega.</p>
-  <div class="hero-actions">
-    <a href="#studio" class="btn btn-grad btn-lg">🎥 Abhi Video Banao</a>
-    <a href="#templates" class="btn btn-ghost btn-lg">🧩 Ready Templates Dekho</a>
-  </div>
-  <div class="hero-stats">
-    <div><b>∞</b><span>Unlimited Videos</span></div>
-    <div><b>12+</b><span>Video Styles</span></div>
-    <div><b>₹0</b><span>Cost — Bilkul Free</span></div>
-    <div><b>📱💻</b><span>Mobile + PC</span></div>
-  </div>
+  <h1>Free mein <span class="grad-text">unlimited video</span> banao 🎬</h1>
+  <p class="hero-sub">Topic likho → script banegi → style chuno → <b>video download!</b><br>Mobile 📱 aur PC 💻 dono par. Bina internet ke bhi chalega (auto art backgrounds).</p>
 </section>
 
-<!-- ===== STUDIO ===== -->
-<section id="studio" class="studio">
-  <h2 class="sec-title">🎥 Video Studio <small>— bas 4 steps, video ready!</small></h2>
+<!-- READY CHECK -->
+<section class="ready-check" id="readyCheck">
+  <h3>🔍 Is phone/browser mein sab chalega?</h3>
+  <ul id="supportList"><li>Check ho raha hai...</li></ul>
+</section>
 
-  <div class="studio-grid">
-    <!-- LEFT: Preview -->
+<!-- STUDIO -->
+<main id="studio" class="studio">
+  <div class="layout">
+
+    <!-- PREVIEW -->
     <div class="panel preview-panel">
-      <div class="panel-head">
-        <span>🖥️ Live Preview</span>
-        <span id="ratioBadge" class="chip">16:9 • YouTube</span>
-      </div>
+      <div class="panel-head"><span>🖥️ Preview</span><span id="ratioBadge" class="chip">9:16 • Reels</span></div>
       <div class="canvas-wrap" id="canvasWrap">
-        <canvas id="videoCanvas" width="1280" height="720"></canvas>
-        <div id="canvasPlaceholder" class="canvas-placeholder">▶️ Style chuno aur Preview dabao</div>
+        <canvas id="videoCanvas" width="720" height="1280"></canvas>
+        <div id="canvasPlaceholder" class="canvas-placeholder">▶️ Neeche "Preview" dabao</div>
       </div>
       <div class="transport">
         <button id="btnPreview" class="btn btn-ghost">▶️ Preview</button>
@@ -70,55 +52,54 @@
         <span id="playClock" class="clock">0:00 / 0:00</span>
       </div>
       <div class="progress-track"><div id="progressBar"></div></div>
-      <p id="statusText" class="status">💡 Tip: Pehle topic likho, phir "AI Script Banao", phir "AI Images Load Karo" — baaki hum sambhal lenge!</p>
+      <p id="statusText" class="status">💡 Pehle topic likho, phir "Script Banao", phir Preview dekho — pasand aaye toh VIDEO BANAO dabao!</p>
 
-      <!-- RESULT -->
       <div id="resultBox" class="result-box hidden">
         <h3>🎉 Video Ready Hai!</h3>
         <video id="resultVideo" controls playsinline></video>
-        <p id="resultMeta" class="status"></p>
+        <p id="resultMeta" class="status small"></p>
         <div class="result-actions">
           <a id="downloadLink" class="btn btn-grad" download="zherrela-video.webm">⬇️ Download Karo</a>
-          <button id="btnNewVideo" class="btn btn-ghost">🔄 Nayi Video Banao</button>
+          <button id="btnNewVideo" class="btn btn-ghost">🔄 Nayi Video</button>
         </div>
       </div>
     </div>
 
-    <!-- RIGHT: Controls -->
+    <!-- CONTROLS -->
     <div class="panel controls-panel">
 
-      <label class="fld-label">1️⃣ Video ka Topic / Vishay</label>
+      <h3 class="step-title">1️⃣ Topic aur Script</h3>
+      <div id="templateChips" class="chips"></div>
       <div class="row">
-        <input id="topicInput" type="text" placeholder="e.g. Ek chhote gaon ka ladka jo bada scientist bana..." maxlength="120">
-        <button id="btnScript" class="btn btn-grad">✨ AI Script Banao</button>
+        <input id="topicInput" type="text" placeholder="Video ka topic likho..." maxlength="120">
+        <button id="btnScript" class="btn btn-grad">✨ Script Banao</button>
       </div>
+      <textarea id="scriptInput" rows="6" placeholder="Har line = ek scene&#10;Yahan apni lines likh sakte ho..."></textarea>
 
-      <label class="fld-label">2️⃣ Script / Scenes <small>(har line = ek scene)</small></label>
-      <textarea id="scriptInput" rows="6" placeholder="Har line ek scene hogi...&#10;Welcome to my channel!&#10;Aaj hum dekhenge ek amazing kahani..."></textarea>
+      <h3 class="step-title">2️⃣ Background (photo/art)</h3>
+      <p class="hint">Kuch na karo toh <b>auto art</b> chalega — bina internet ke bhi sundar background aayega. Chaho toh apni photo lagao, ya online photo lao.</p>
       <div class="row row-gap">
-        <button id="btnImages" class="btn btn-grad">🖼️ AI Images Load Karo</button>
-        <button id="btnImagesFast" class="btn btn-ghost">⚡ Fast Images</button>
-        <label class="btn btn-ghost file-btn">📤 Apni Photo Upload
+        <label class="btn btn-ghost file-btn">📤 Meri Photo Lagao
           <input id="uploadInput" type="file" accept="image/*" multiple hidden>
         </label>
+        <button id="btnOnline" class="btn btn-ghost">🌐 Online Photos Lao</button>
       </div>
       <p id="imgStatus" class="status small"></p>
 
-      <label class="fld-label">3️⃣ Video Style Chuno 🎨</label>
+      <h3 class="step-title">3️⃣ Look (Style) chuno</h3>
       <div id="styleGrid" class="style-grid"></div>
-
       <div class="fld-grid">
         <div>
-          <label class="fld-label">📐 Size / Ratio</label>
+          <label class="fld-label">📐 Size</label>
           <select id="ratioSel">
-            <option value="16:9" selected>16:9 — YouTube / PC</option>
-            <option value="9:16">9:16 — Reels / Shorts 📱</option>
-            <option value="1:1">1:1 — Square Post</option>
-            <option value="4:5">4:5 — Instagram Post</option>
+            <option value="9:16" selected>9:16 — Reels / Shorts 📱</option>
+            <option value="16:9">16:9 — YouTube / PC 💻</option>
+            <option value="1:1">1:1 — Square</option>
+            <option value="4:5">4:5 — Post</option>
           </select>
         </div>
         <div>
-          <label class="fld-label">⏱️ Har Scene (seconds)</label>
+          <label class="fld-label">⏱️ Har scene kitni der?</label>
           <select id="sceneDurSel">
             <option value="2.5">2.5 sec</option>
             <option value="3.5" selected>3.5 sec</option>
@@ -127,105 +108,76 @@
           </select>
         </div>
         <div>
-          <label class="fld-label">🎞️ Transition</label>
+          <label class="fld-label">🎞️ Scene badlav</label>
           <select id="transSel">
-            <option value="fade" selected>Fade / Dissolve</option>
+            <option value="fade" selected>Fade (naram)</option>
             <option value="slide">Slide</option>
-            <option value="zoom">Zoom Punch</option>
-            <option value="wipe">Wipe</option>
-            <option value="none">None (Cut)</option>
+            <option value="none">Direct cut</option>
           </select>
         </div>
         <div>
-          <label class="fld-label">✍️ Text Animation</label>
+          <label class="fld-label">✍️ Text style</label>
           <select id="textAnimSel">
-            <option value="fadeUp" selected>Fade Up</option>
+            <option value="fadeUp" selected>Upar uthke aaye</option>
             <option value="typewriter">Typewriter ⌨️</option>
-            <option value="bounce">Bounce</option>
-            <option value="zoomIn">Zoom In</option>
-            <option value="slideIn">Slide In</option>
+            <option value="zoomIn">Zoom in</option>
           </select>
         </div>
       </div>
 
+      <h3 class="step-title">4️⃣ Music aur Awaaz</h3>
       <div class="fld-grid">
-        <div>
-          <label class="fld-label">🏷️ Channel Naam (Watermark)</label>
-          <input id="channelInput" type="text" placeholder="e.g. Zherrela Stories" maxlength="40">
-        </div>
         <div>
           <label class="fld-label">🎵 Background Music</label>
           <select id="musicSel">
-            <option value="auto" selected>Auto (Style ke hisaab se)</option>
+            <option value="auto" selected>Auto (Look ke hisaab se)</option>
             <option value="cinematic">🎹 Cinematic Piano</option>
-            <option value="upbeat">🔥 Upbeat Pop + Drums</option>
+            <option value="upbeat">🔥 Upbeat + Drums</option>
             <option value="lofi">🌙 Lo-Fi Chill</option>
-            <option value="horror">👻 Horror Drone</option>
-            <option value="romantic">💖 Romantic Soft</option>
-            <option value="epic">⚔️ Epic Drums</option>
-            <option value="kids">🎈 Kids Bouncy</option>
-            <option value="calm">🌿 Calm Nature</option>
-            <option value="none">🔇 No Music</option>
+            <option value="horror">👻 Horror</option>
+            <option value="romantic">💖 Romantic</option>
+            <option value="epic">⚔️ Epic</option>
+            <option value="kids">🎈 Kids</option>
+            <option value="calm">🌿 Calm</option>
+            <option value="none">🔇 Bina Music</option>
           </select>
         </div>
+        <div>
+          <label class="fld-label">🏷️ Channel naam</label>
+          <input id="channelInput" type="text" placeholder="e.g. Zherrela Stories" maxlength="40">
+        </div>
       </div>
-
-      <label class="check-row"><input type="checkbox" id="micCheck"> 🎙️ Meri awaaz bhi record karo (microphone) — apni commentary khud bolo!</label>
-      <label class="check-row"><input type="checkbox" id="subCheck" checked> 💬 Subtitles / Text screen par dikhao</label>
+      <label class="check-row"><input type="checkbox" id="micCheck"> 🎙️ Meri awaaz bhi record karo (microphone se apni commentary khud bolo)</label>
+      <label class="check-row"><input type="checkbox" id="subCheck" checked> 💬 Text screen par dikhao</label>
 
       <button id="btnRender" class="btn btn-grad btn-xl">🎬 VIDEO BANAO &amp; DOWNLOAD KARO</button>
-      <p class="status small center">✅ Bilkul FREE • Unlimited • Koi sign-up nahi • Video seedha aapke device mein banta hai — isiliye kabhi khatam nahi hoga!</p>
+      <p class="hint center">Video aapke phone mein hi banta hai — isiliye unlimited aur free hai. ✅</p>
     </div>
   </div>
-</section>
 
-<!-- ===== TEMPLATES ===== -->
-<section id="templates" class="section">
-  <h2 class="sec-title">🧩 Ready-Made Templates <small>— ek click aur video tumhara!</small></h2>
-  <p class="sec-sub">Kisi bhi template par click karo — topic, script aur style apne aap bhar jayega. Phir bas "Video Banao" dabao.</p>
-  <div id="templateGrid" class="template-grid"></div>
-</section>
-
-<!-- ===== STYLES SHOWCASE ===== -->
-<section id="styles" class="section">
-  <h2 class="sec-title">🎨 12+ Video Styles <small>— har mood, har channel ke liye</small></h2>
-  <div id="styleShowcase" class="template-grid"></div>
-</section>
-
-<!-- ===== MY VIDEOS ===== -->
-<section id="myvideos" class="section">
-  <h2 class="sec-title">📁 Meri Banayi Videos <small>— is session mein banayi gayi</small></h2>
-  <div id="galleryGrid" class="template-grid">
-    <p id="galleryEmpty" class="status">Abhi tak koi video nahi bani. Upar Studio mein pehli video banao! 🎥</p>
+  <!-- MY VIDEOS -->
+  <div class="panel" style="margin-top:20px">
+    <div class="panel-head"><span>📁 Meri Banayi Videos</span></div>
+    <div id="galleryGrid" class="gallery-grid">
+      <p class="status">Abhi koi video nahi bani. Upar pehli video banao! 🎥</p>
+    </div>
   </div>
-</section>
+</main>
 
-<!-- ===== HOW ===== -->
-<section class="section how">
-  <h2 class="sec-title">📖 Kaise Kaam Karta Hai?</h2>
-  <div class="how-grid">
-    <div class="how-card"><div class="how-emoji">💡</div><h3>1. Topic Likho</h3><p>Koi bhi topic — kahani, motivation, horror, product, birthday wish... jo mann kare.</p></div>
-    <div class="how-card"><div class="how-emoji">✨</div><h3>2. AI Script + Images</h3><p>App khud script ki lines aur har scene ke liye AI images bana dega. Chaho to apni photos bhi upload karo.</p></div>
-    <div class="how-card"><div class="how-emoji">🎨</div><h3>3. Style Chuno</h3><p>Cinematic, Anime, Cartoon 3D, Horror, Neon, Vintage, Kids... 12+ styles, har style ka apna music aur look!</p></div>
-    <div class="how-card"><div class="how-emoji">⬇️</div><h3>4. Download!</h3><p>"Video Banao" dabate hi video render hoga aur download ho jayega. YouTube, Reels, WhatsApp — kahin bhi upload karo!</p></div>
+<!-- TROUBLESHOOTING -->
+<section class="section">
+  <h2 class="sec-title">🛟 Video nahi ban raha?</h2>
+  <div class="help-grid">
+    <div class="help-card"><h3>🌐 Browser wala test</h3><p>Upar "Is phone/browser mein sab chalega?" wali list dekho. Agar Video Recording par ❌ hai toh **Chrome (Android)** kholo — wahan ✅ aayega. iPhone Safari mein recording band hoti hai, Android Chrome ya PC best hai.</p></div>
+    <div class="help-card"><h3>🔇 Music nahi sunai de raha</h3><p>Music phone ke tap se shuru hota hai — pehle **Preview** dabao, awaaz aani chahiye. Phone ka volume aur silent mode band dekho. Recording ke time music video mein record hota hai.</p></div>
+    <div class="help-card"><h3>🖼️ Photo nahi aa rahi</h3><p>Koi baat nahi! Bina photo ke bhi **auto art background** ke saath video banegi. Online photo ke liye internet ON karke "🌐 Online Photos Lao" dabao.</p></div>
+    <div class="help-card"><h3>🎙️ Mic permission</h3><p>"Meri awaaz record karo" dabane par phone permission mangega — **Allow** karo. Pehli baar test mein mic band rakhna sabse aasan hai.</p></div>
   </div>
-</section>
-
-<!-- ===== FAQ ===== -->
-<section id="faq" class="section faq">
-  <h2 class="sec-title">❓ Aksar Poochhe Jaane Wale Sawaal</h2>
-  <details><summary>Kya ye sach mein FREE aur UNLIMITED hai?</summary><p>Haan! Video aapke apne browser/device mein banta hai (koi server charge nahi), isiliye jitni marzi video banao — koi credit, koi limit, koi watermark nahi. 🎉</p></details>
-  <details><summary>Mobile par chalega?</summary><p>Bilkul! Ye responsive web app hai — phone, tablet aur PC sab par chalega. Reels/Shorts ke liye 9:16 size bhi hai. 📱</p></details>
-  <details><summary>Download kis format mein hoga?</summary><p>Browser ke hisaab se MP4 ya WebM milega — dono YouTube, Instagram, WhatsApp sab par chalte hain.</p></details>
-  <details><summary>Apni photo se video bana sakte hain?</summary><p>Haan! "📤 Apni Photo Upload" se apni photos lagao, script likho, style chuno — video ready!</p></details>
-  <details><summary>Apni awaaz kaise add karun?</summary><p>"🎙️ Meri awaaz record karo" tick karke render shuru karo, phir microphone mein apni commentary bolo. Video ke saath awaaz record ho jayegi.</p></details>
-  <details><summary>Music kaunsi lagegi? Copyright aayega?</summary><p>Music app khud live banata hai (computer-generated tones) — ismein koi copyright nahi aata. Apne style ke hisaabi mood auto-set hota hai, ya aap manually bhi chuna sakte ho.</p></details>
 </section>
 
 <footer>
   <div class="logo">🎬 Zherrela<em>Studio</em></div>
-  <p>Free Unlimited Video Maker • Mobile 📱 + PC 💻 • Bina Watermark • Made with ❤️ for creators</p>
-  <p class="small">Tip: Chrome/Edge browser mein sabse best result milega (MP4 download supported).</p>
+  <p>Free Unlimited Video Maker • Mobile 📱 + PC 💻 • Bina Watermark</p>
 </footer>
 
 <script src="app.js"></script>
