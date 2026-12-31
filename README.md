@@ -1,34 +1,38 @@
-# 🎬 Zherrela Studio — Free Unlimited Video Maker (v2)
+# 🎬 Zherrela Studio — Free Unlimited Video Maker (v3)
 
-**Scratch se dobara banaya gaya version** — mobile-first, offline-friendly, aur har step par test kiya gaya.
+**Internet AI Photos + HD quality.** Mobile 📱 aur PC 💻 dono par, bina watermark, bina sign-up, bilkul FREE.
 
-## ✨ Is version mein kya khaas hai
-- **🤖 Bina internet ke bhi video** — auto art backgrounds (8 looks: Cinematic, Anime, Neon, Horror, Nature, Kids, Romantic, Business) har scene ke liye sundar generated background banate hain
-- **📸 Apni photo** lagao ya 🌐 **online photo** lao — dono optional hain, art hamesha fallback hai
-- **🔍 Ready-Check badge** — app khulte hi batata hai is browser/phone mein video recording chalegi ya nahi (galat browser par pehle hi warning, baad mein surprise nahi!)
-- **🎵 Music jo tap se shuru ho** — mobile ki audio bandish ka sahi ilaaj: AudioContext pehle tap par banta aur resume hota hai
-- **⏱️ Recording turant shuru** — record dabate hi bina der ke capture, screen band na ho iska wakelock
-- **⚠️ Har error Hindi mein screen par** — koi silent failure nahi; buttons hameshes unlock hote hain
-- **🎙️ Mic voiceover** (optional), text animations, fade/slide transitions, channel naam
-- **📐 9:16 Reels / 16:9 YouTube / 1:1 / 4:5** — mobile par canvas optimize (chhota = smooth recording)
+## ✨ Features (v3)
+- **🤖 Internet AI Photos** — har scene ke liye internet se photo banti hai (Pollinations AI), scene ki kahani + look ke hisaab se. 3 photos ek saath load hoti hain, cache ho jati hain (dobara render par dobara wait nahi)
+- **Fallback har step par:** AI Photo → Fast Online Photo → 🎨 Auto Art (bina internet bhi video banegi)
+- **📺 HD Resolution** — 16:9 par 1920×1080, 9:16 par 1080×1920 (phone par smooth 720p optimize)
+- **🎬 Pro look** — cinematic letterbox, film grain, subtitle pill (photo par bhi text saaf), zoom/slide/fade transitions, end card par channel naam
+- **🎵 Music** — tap-safe audio (mobile par pakka shuru hota hai), look ke hisaab se mood, end mein soft fade
+- **🔍 Ready-Check badge** — app khulte hi pata chalega is browser mein recording chalegi ya nahi
+- **🎙️ Mic voiceover** (optional), 5 templates (Kahani, Motivation, Horror, Baccho ki Kahani, Product Ad), offline script generator
 
 ## 🚀 Kholne ke tareeke
-1. **Browser link (bina install):** `https://cdn.jsdelivr.net/gh/Igris6-9/German-Zherrela-video-maker-@main/index.html`
-   — Chrome mein kholo, bookmark/home-screen par add kar lo. (Permanent apna link chahiye toh repo Settings → Pages → `main` branch on karo.)
-2. **Android APK:** Repo root mein **`Zherrela-Studio.apk`** — download karke install karo (Settings → "Install via unknown apps" allow karna pad sakta hai). iPhone: Safari → Share → "Add to Home Screen".
+1. **Browser link:** https://cdn.jsdelivr.net/gh/Igris6-9/German-Zherrela-video-maker-@main/index.html
+   — Chrome mein kholo, "Add to Home screen" kar lo. (Permanent link chahiye toh Settings → Pages → `main` on karo.)
+2. **Android APK:** Repo root mein **`Zherrela-Studio.apk`** (3.7 MB) — download → Install (Settings → "Install via unknown apps" allow karna pad sakta hai). iPhone: Safari → Share → "Add to Home Screen".
 3. **PC par:** `python3 -m http.server 8000` → `http://localhost:8000`
 
-## 📱 Phone par best result ke liye
-- **Android Chrome** use karo (Play Store se update) — recording support sabse achha yahi deta hai
-- iPhone Safari mein recording band hoti hai (Apple ki limit) — wahan app khulega/preview chalega, video download ke liye Android/PC use karo
-- Order: Topic → Script Banao → (3) Style → Preview se suno/dekho → **VIDEO BANAO**
+## 📱 Kaise banegi first-class video
+1. Topic likho → **Script Banao** (ya template chip dabao)
+2. **Style (Look)** chuno — photo usi style mein banegi
+3. **Preview** dabao — pehli baar AI photos banengi (har photo ~5–20 sec, internet chahiye), uske baad turant chalegi
+4. **🎬 VIDEO BANAO** — download ready!
 
-## 🛠️ Test report (v2)
-- Simulated-browser end-to-end test: **20/20 passed** — script gen, preview draw, audio start, MediaRecorder flow, blob download, gallery — zero JS errors
-- APK: GitHub Actions (free) auto-build karke repo root mein `Zherrela-Studio.apk` commit karta hai
+## ⚠️ Note
+- Video recording ke liye **Android Chrome best** hai (upar Ready-Check mein ✅ dikhna chahiye). iPhone Safari mein recording Apple band rakhta hai.
+- AI Photos ko internet chahiye; net band ho toh Auto Art se video phir bhi banegi.
+
+## 🛠️ Test report
+- Simulated-browser end-to-end test: **18/18 passed** — AI photo auto-load, HD canvas sizes, photo cache, preview, music, MediaRecorder flow, download — zero JS errors
+- APK: GitHub Actions (free) auto-build; har push par naya `Zherrela-Studio.apk` repo root mein commit hota hai
 
 ## 🏗️ Structure
-`index.html` + `style.css` + `app.js` (koi build step nahi) • Capacitor `android/` project se APK banta hai (`.github/workflows/build-apk.yml`)
+`index.html` + `style.css` + `app.js` (no build step) • Capacitor `android/` + `.github/workflows/build-apk.yml` se APK
 
 ---
 Made with ❤️ for creators — **Zherrela Studio** 🎬

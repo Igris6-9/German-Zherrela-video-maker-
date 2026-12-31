@@ -76,13 +76,27 @@
       </div>
       <textarea id="scriptInput" rows="6" placeholder="Har line = ek scene&#10;Yahan apni lines likh sakte ho..."></textarea>
 
-      <h3 class="step-title">2️⃣ Background (photo/art)</h3>
-      <p class="hint">Kuch na karo toh <b>auto art</b> chalega — bina internet ke bhi sundar background aayega. Chaho toh apni photo lagao, ya online photo lao.</p>
+      <h3 class="step-title">2️⃣ Background — Internet AI Photo ya Art</h3>
+      <p class="hint">🤖 <b>AI Photos (Internet)</b> mein har scene ke liye internet se photo banegi — kahani ke hisaab se, first-class result. Thoda time lagega, internet lagega. Bina Photo ke **Auto Art** bhi chalega.</p>
+      <div class="fld-grid">
+        <div>
+          <label class="fld-label">🖼️ Background kaisa ho?</label>
+          <select id="bgSourceSel">
+            <option value="ai" selected>🤖 AI Photos — Internet se (Best)</option>
+            <option value="picsum">🌐 Online Photos — Fast</option>
+            <option value="art">🎨 Auto Art — Bina Internet</option>
+            <option value="photo">📤 Meri Photos (neeche lagao)</option>
+          </select>
+        </div>
+        <div>
+          <label class="fld-label">⚡ Photo abhi banao</label>
+          <button id="btnPhotos" class="btn btn-grad" style="width:100%">🤖 AI Photos Banao</button>
+        </div>
+      </div>
       <div class="row row-gap">
         <label class="btn btn-ghost file-btn">📤 Meri Photo Lagao
           <input id="uploadInput" type="file" accept="image/*" multiple hidden>
         </label>
-        <button id="btnOnline" class="btn btn-ghost">🌐 Online Photos Lao</button>
       </div>
       <p id="imgStatus" class="status small"></p>
 
@@ -170,7 +184,7 @@
   <div class="help-grid">
     <div class="help-card"><h3>🌐 Browser wala test</h3><p>Upar "Is phone/browser mein sab chalega?" wali list dekho. Agar Video Recording par ❌ hai toh **Chrome (Android)** kholo — wahan ✅ aayega. iPhone Safari mein recording band hoti hai, Android Chrome ya PC best hai.</p></div>
     <div class="help-card"><h3>🔇 Music nahi sunai de raha</h3><p>Music phone ke tap se shuru hota hai — pehle **Preview** dabao, awaaz aani chahiye. Phone ka volume aur silent mode band dekho. Recording ke time music video mein record hota hai.</p></div>
-    <div class="help-card"><h3>🖼️ Photo nahi aa rahi</h3><p>Koi baat nahi! Bina photo ke bhi **auto art background** ke saath video banegi. Online photo ke liye internet ON karke "🌐 Online Photos Lao" dabao.</p></div>
+    <div class="help-card"><h3>🖼️ Photo nahi aa rahi</h3><p>AI Photo ke liye internet ON rakho aur thoda sabr karo (har photo 5–20 sec leti hai). Na aaye toh bhi video <b>auto art</b> ke saath banegi — bas "🎨 Auto Art" chun lo.</p></div>
     <div class="help-card"><h3>🎙️ Mic permission</h3><p>"Meri awaaz record karo" dabane par phone permission mangega — **Allow** karo. Pehli baar test mein mic band rakhna sabse aasan hai.</p></div>
   </div>
 </section>
