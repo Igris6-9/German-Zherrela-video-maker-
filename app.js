@@ -7,14 +7,14 @@
 
 /* ---------- LOOKS (style = art theme + text look + music) ---------- */
 const LOOKS = {
-  cinematic:{name:'Cinematic',emoji:'🎬',palette:['#141033','#4a2b7a','#e8763a'],scenery:'mountain',layers:['#3b2a63','#2c1f4d','#1d1438'],accent:'#ffb84d',sun:'#ffd9a0',text:'#ffffff',font:"'Montserrat',sans-serif",music:'cinematic',filter:'contrast(1.12) saturate(1.05)'},
-  anime:{name:'Anime',emoji:'🌸',palette:['#6db9ff','#ffb3d9','#fff3b0'],scenery:'hills',layers:['#7fb069','#588157','#3a5a40'],accent:'#ff8fc7',sun:'#fff7cc',text:'#ffffff',font:"'Poppins',sans-serif",music:'upbeat',filter:'saturate(1.35) brightness(1.04)'},
-  neon:{name:'Neon City',emoji:'🌃',palette:['#05001f','#2a0a5e','#ff2e88'],scenery:'city',layers:[],accent:'#00e5ff',sun:'#ff5ec4',text:'#eaffff',font:"'Montserrat',sans-serif",music:'upbeat',filter:'saturate(1.3) contrast(1.15)'},
-  horror:{name:'Horror',emoji:'👻',palette:['#000000','#180404','#3d0a0a'],scenery:'night',layers:['#241016','#170a0e','#0d0508'],accent:'#ff3b30',sun:'#dcdcb8',text:'#f2f2f2',font:"'Montserrat',sans-serif",music:'horror',filter:'contrast(1.25) brightness(.8)'},
-  nature:{name:'Nature',emoji:'🌿',palette:['#8fd0ff','#cdeac0','#5da85f'],scenery:'hills',layers:['#8fce6e','#5da85f','#38663d'],accent:'#7ee08a',sun:'#fff3b0',text:'#ffffff',font:"'Poppins',sans-serif",music:'calm',filter:'saturate(1.2)'},
-  kids:{name:'Kids Fun',emoji:'🎈',palette:['#7dd6ff','#c2f7ff','#ffe9a8'],scenery:'rainbow',layers:['#8fd07a','#69b65c','#478249'],accent:'#ffb703',sun:'#ffe66d',text:'#ffffff',font:"'Poppins',sans-serif",music:'kids',filter:'saturate(1.4) brightness(1.06)'},
-  romantic:{name:'Romantic',emoji:'💖',palette:['#2d0a3e','#93366d','#ffb38a'],scenery:'sea',layers:[],accent:'#ff9eb5',sun:'#ffc9a3',text:'#fff5f7',font:"'Caveat',cursive",music:'romantic',filter:'saturate(1.1) brightness(1.02)'},
-  business:{name:'Business',emoji:'💼',palette:['#0a1e3f','#1d4e89','#c9a24d'],scenery:'city',layers:[],accent:'#d4af37',sun:'#f5d67b',text:'#ffffff',font:"'Montserrat',sans-serif",music:'cinematic',filter:'contrast(1.08)'}
+  cinematic:{name:'Cinematic',emoji:'🎬',palette:['#141033','#4a2b7a','#e8763a'],scenery:'mountain',layers:['#3b2a63','#2c1f4d','#1d1438'],accent:'#ffb84d',sun:'#ffd9a0',text:'#ffffff',font:"'Montserrat',sans-serif",music:'cinematic',filter:'contrast(1.12) saturate(1.05)',grain:.07,letterbox:true,imgSuffix:'cinematic film still, dramatic movie lighting, shallow depth of field, epic scene, ultra detailed'},
+  anime:{name:'Anime',emoji:'🌸',palette:['#6db9ff','#ffb3d9','#fff3b0'],scenery:'hills',layers:['#7fb069','#588157','#3a5a40'],accent:'#ff8fc7',sun:'#fff7cc',text:'#ffffff',font:"'Poppins',sans-serif",music:'upbeat',filter:'saturate(1.35) brightness(1.04)',grain:0,letterbox:false,imgSuffix:'beautiful anime illustration, studio ghibli inspired, vibrant colors, highly detailed'},
+  neon:{name:'Neon City',emoji:'🌃',palette:['#05001f','#2a0a5e','#ff2e88'],scenery:'city',layers:[],accent:'#00e5ff',sun:'#ff5ec4',text:'#eaffff',font:"'Montserrat',sans-serif",music:'upbeat',filter:'saturate(1.3) contrast(1.15)',grain:.04,letterbox:false,imgSuffix:'cyberpunk neon city night, glowing pink and cyan lights, futuristic, cinematic, ultra detailed'},
+  horror:{name:'Horror',emoji:'👻',palette:['#000000','#180404','#3d0a0a'],scenery:'night',layers:['#241016','#170a0e','#0d0508'],accent:'#ff3b30',sun:'#dcdcb8',text:'#f2f2f2',font:"'Montserrat',sans-serif",music:'horror',filter:'contrast(1.25) brightness(.8)',grain:.1,letterbox:true,imgSuffix:'dark horror movie scene, scary fog, eerie atmosphere, terrifying, cinematic lighting'},
+  nature:{name:'Nature',emoji:'🌿',palette:['#8fd0ff','#cdeac0','#5da85f'],scenery:'hills',layers:['#8fce6e','#5da85f','#38663d'],accent:'#7ee08a',sun:'#fff3b0',text:'#ffffff',font:"'Poppins',sans-serif",music:'calm',filter:'saturate(1.2)',grain:.02,letterbox:false,imgSuffix:'breathtaking nature photography, mountains and golden sunlight,National Geographic style, vivid'},
+  kids:{name:'Kids Fun',emoji:'🎈',palette:['#7dd6ff','#c2f7ff','#ffe9a8'],scenery:'rainbow',layers:['#8fd07a','#69b65c','#478249'],accent:'#ffb703',sun:'#ffe66d',text:'#ffffff',font:"'Poppins',sans-serif",music:'kids',filter:'saturate(1.4) brightness(1.06)',grain:0,letterbox:false,imgSuffix:'cute colorful kids storybook illustration, rainbow, happy sunny day, 3d pixar style render'},
+  romantic:{name:'Romantic',emoji:'💖',palette:['#2d0a3e','#93366d','#ffb38a'],scenery:'sea',layers:[],accent:'#ff9eb5',sun:'#ffc9a3',text:'#fff5f7',font:"'Caveat',cursive",music:'romantic',filter:'saturate(1.1) brightness(1.02)',grain:.03,letterbox:false,imgSuffix:'romantic couple at golden sunset, dreamy soft light, cherry blossoms, cinematic love scene'},
+  business:{name:'Business',emoji:'💼',palette:['#0a1e3f','#1d4e89','#c9a24d'],scenery:'city',layers:[],accent:'#d4af37',sun:'#f5d67b',text:'#ffffff',font:"'Montserrat',sans-serif",music:'cinematic',filter:'contrast(1.08)',grain:.02,letterbox:false,imgSuffix:'modern corporate business photography, successful entrepreneur, sleek glass office skyline, premium'}
 };
 
 /* ---------- MUSIC MOODS ---------- */
@@ -65,11 +65,11 @@ function generateScript(topic, lookKey){
 /* ---------- STATE / DOM ---------- */
 const $=id=>document.getElementById(id);
 const canvas=$('videoCanvas'), ctx=canvas.getContext('2d');
-const RATIOS={'16:9':{w:1280,h:720,label:'16:9 • YouTube'},'9:16':{w:720,h:1280,label:'9:16 • Reels'},'1:1':{w:1080,h:1080,label:'1:1 • Square'},'4:5':{w:1080,h:1350,label:'4:5 • Post'}};
+const RATIOS={'16:9':{w:1920,h:1080,label:'16:9 • YouTube HD'},'9:16':{w:1080,h:1920,label:'9:16 • Reels HD'},'1:1':{w:1080,h:1080,label:'1:1 • Square'},'4:5':{w:1080,h:1350,label:'4:5 • Post'}};
 let curLook='cinematic';
 let scenes=[]; // {text, img, seed}
 let playing=false, session=0;
-let curRecorder=null, curWake=null;
+let curRecorder=null, curWake=null, fadeDone=false;
 const myVideos=[];
 function setStatus(msg,isErr){ const el=$('statusText'); if(!el) return; el.textContent=msg; el.classList.toggle('error',!!isErr); }
 function rng(seed){ let a=seed>>>0; return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
@@ -96,7 +96,7 @@ function renderSupport(sup){
     '<li>'+(okRec?'✅':'❌')+' <b>Video banegi</b> — '+(okRec?('is browser mein recording chalegi ('+sup.ext.toUpperCase()+' milega)'):'is browser mein recording band hai — <b>Android Chrome</b> kholo, wahan chalegi')+'</li>'+
     '<li>✅ <b>Music</b> — pehle Preview dabao, awaaz aayegi; video mein bhi record hoga</li>'+
     '<li>✅ <b>Auto Art background</b> — bina internet ke bhi chalega</li>'+
-    '<li>🌐 <b>Online photos</b> — internet hoga toh aur sundar aayengi (zaroori nahi hai)</li>';
+    '<li>'+(typeof navigator!=='undefined'&&navigator.onLine?'✅':'⚠️')+' <b>Internet</b> — '+(typeof navigator!=='undefined'&&navigator.onLine?'connected hai, AI photos banengi 🤖':'nahi hai — Auto Art chalega, AI photos ke liye internet ON karo')+'</li>';
 }
 
 /* ---------- AUDIO ENGINE (tap ke andar banta hai — mobile rule) ---------- */
@@ -288,6 +288,16 @@ function drawText(scene,sp,look,sceneDurSec){
   const blockH=lines.length*fs*1.3;
   const cy=h*0.81-blockH/2+dy;
   ctx.save(); ctx.globalAlpha=alpha; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.font=font;
+  // subtitle pill — photo par bhi text ekdum saaf dikhega (pro look)
+  let maxLW=0; lines.forEach(function(ln){ const mw=ctx.measureText(ln).width; if(mw>maxLW) maxLW=mw; });
+  const pillW=maxLW+fs*1.7, pillH=blockH+fs*0.8, px=(w-pillW)/2;
+  const blockCY=cy+(lines.length-1)*fs*1.3/2, py=blockCY-pillH/2;
+  ctx.fillStyle='rgba(0,0,0,0.42)';
+  ctx.beginPath();
+  if(ctx.arcTo){ const r=pillH/2; ctx.moveTo(px+r,py); ctx.arcTo(px+pillW,py,px+pillW,py+pillH,r); ctx.arcTo(px+pillW,py+pillH,px,py+pillH,r); ctx.arcTo(px,py+pillH,px,py,r); ctx.arcTo(px,py,px+pillW,py,r); ctx.closePath(); }
+  else ctx.rect(px,py,pillW,pillH);
+  ctx.fill();
+  ctx.fillStyle=look.accent; ctx.fillRect(px,py,pillW,Math.max(3,fs*0.09));
   lines.forEach(function(ln,i){
     ctx.save(); ctx.translate(w/2,cy+i*fs*1.3); ctx.scale(scale,scale);
     ctx.shadowColor='rgba(0,0,0,.65)'; ctx.shadowBlur=fs*0.35; ctx.shadowOffsetY=3;
@@ -320,6 +330,7 @@ function drawFrame(elapsed){
     const tp=sp/tf;
     if(trans==='fade'){ ctx.globalAlpha=tp; drawBG(scenes[idx],sp,idx,look); ctx.globalAlpha=1; }
     else if(trans==='slide'){ ctx.save(); ctx.beginPath(); ctx.rect(0,0,w*tp,h); ctx.clip(); drawBG(scenes[idx],sp,idx,look); ctx.restore(); }
+    else if(trans==='zoom'){ ctx.globalAlpha=tp; ctx.save(); ctx.translate(w/2,h/2); const zs=1.35-0.35*tp; ctx.scale(zs,zs); ctx.translate(-w/2,-h/2); drawBG(scenes[idx],sp,idx,look); ctx.restore(); ctx.globalAlpha=1; }
     else drawBG(scenes[idx],sp,idx,look);
   } else drawBG(scenes[idx],sp,idx,look);
   ctx.restore(); ctx.filter='none';
@@ -327,12 +338,26 @@ function drawFrame(elapsed){
   const g2=ctx.createLinearGradient(0,h*0.45,0,h);
   g2.addColorStop(0,'rgba(0,0,0,0)'); g2.addColorStop(1,'rgba(0,0,0,0.45)');
   ctx.fillStyle=g2; ctx.fillRect(0,h*0.45,w,h*0.55);
+  if(look.grain>0){ try{ ctx.save(); ctx.globalAlpha=look.grain; ctx.globalCompositeOperation='overlay'; const ox=Math.floor(Math.random()*256), oy=Math.floor(Math.random()*256); for(let gx=-ox;gx<w;gx+=256) for(let gy=-oy;gy<h;gy+=256) ctx.drawImage(noiseCanvas,gx,gy); ctx.restore(); }catch(e){} }
   drawText(scenes[idx],sp,look,sd/1000);
+  if(look.letterbox){ const bh=h*0.07*Math.min(1,sp*5); ctx.fillStyle='#000'; ctx.fillRect(0,0,w,bh); ctx.fillRect(0,h-bh,w,bh); }
   const chName=$('channelInput').value.trim();
   if(chName){
     ctx.save(); ctx.font='700 '+Math.max(15,w*0.02)+'px Poppins,sans-serif';
     ctx.textAlign='right'; ctx.textBaseline='top'; ctx.shadowColor='rgba(0,0,0,.7)'; ctx.shadowBlur=6;
     ctx.fillStyle='rgba(255,255,255,.95)'; ctx.fillText(chName,w-w*0.035,h*0.03); ctx.restore();
+  }
+  // end card — aakhri scene ke end mein channel naam bada dikhega
+  if(chName&&idx===scenes.length-1&&sp>0.78){
+    const ea=Math.min(1,(sp-0.78)/0.22);
+    ctx.save(); ctx.globalAlpha=ea; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillStyle='rgba(0,0,0,0.45)'; const ew=w*0.72, eh=h*0.16;
+    ctx.fillRect((w-ew)/2,h*0.34,ew,eh);
+    ctx.fillStyle=look.accent; ctx.fillRect((w-ew)/2,h*0.34,ew,Math.max(3,h*0.008));
+    ctx.font='900 '+Math.max(22,w*0.05)+'px '+look.font;
+    ctx.shadowColor='rgba(0,0,0,.7)'; ctx.shadowBlur=10;
+    ctx.fillStyle='#ffffff'; ctx.fillText(chName,w/2,h*0.34+eh/2+2);
+    ctx.restore();
   }
   ctx.fillStyle=look.accent; ctx.fillRect(0,h-6,w*(t/total),6);
   const ph=$('canvasPlaceholder'); if(ph) ph.style.display='none';
@@ -343,7 +368,7 @@ function syncScenes(){
   const lines=$('scriptInput').value.split('\n').map(function(s){return s.trim();}).filter(Boolean).slice(0,14);
   scenes=lines.map(function(text,i){
     const old=scenes[i];
-    return {text:text, img:(old&&old.text===text)?old.img:null, seed:(old&&old.text===text)?old.seed:(textHash(text)+i*131)};
+    return {text:text, img:(old&&old.text===text)?old.img:null, imgKey:(old&&old.text===text)?old.imgKey:null, seed:(old&&old.text===text)?old.seed:(textHash(text)+i*131)};
   });
   return scenes;
 }
@@ -357,21 +382,44 @@ function loadImg(url,timeoutMs){
     img.src=url;
   });
 }
-async function loadOnlinePhotos(){
-  syncScenes();
-  if(!scenes.length){ setStatus('⚠️ Pehle script likho.',true); return; }
-  const btn=$('btnOnline'); btn.disabled=true;
-  let ok=0;
-  for(let i=0;i<scenes.length;i++){
-    $('imgStatus').textContent='🌐 Photo '+(i+1)+'/'+scenes.length+' aa rahi hai...';
-    const url='https://picsum.photos/seed/zr2-'+textHash(scenes[i].text)+'/'+canvas.width+'/'+canvas.height;
-    const img=await loadImg(url,12000);
-    if(img){ scenes[i].img=img; ok++; }
-    if(i===0) drawFrame(0);
+function cleanPrompt(s){ return s.replace(/[^\w\s,.-]/g,' ').replace(/\s+/g,' ').trim().slice(0,110); }
+function photoKey(scene,mode){ return mode+'|'+curLook+'|'+scene.seed; }
+async function fetchScenePhoto(scene,mode){
+  const W=canvas.width,H=canvas.height;
+  if(mode==='ai'){
+    const prompt=cleanPrompt(scene.text)+', '+LOOKS[curLook].imgSuffix;
+    const url='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width='+W+'&height='+H+'&seed='+scene.seed+'&nologo=true';
+    const img=await loadImg(url,45000);
+    if(img) return img;
+    // AI fail ho toh turant fast photo try karo
   }
-  btn.disabled=false;
-  $('imgStatus').textContent=ok?('✅ '+ok+' online photos mil gayi!'):('⚠️ Online photos nahi mili — internet check karo. Auto art chalega, video phir bhi banegi.');
+  const url2='https://picsum.photos/seed/zr2-'+scene.seed+'/'+W+'/'+H;
+  return loadImg(url2,15000);
+}
+async function loadPhotos(mode,onlyMissing){
+  syncScenes();
+  if(!scenes.length){ setStatus('⚠️ Pehle script likho.',true); return 0; }
+  const btn=$('btnPhotos'); if(btn) btn.disabled=true;
+  const todo=scenes.map(function(s,i){ return {s:s,i:i}; }).filter(function(o){ return !onlyMissing||!o.s.img||o.s.imgKey!==photoKey(o.s,mode); });
+  const total=todo.length;
+  if(!total){ $('imgStatus').textContent='✅ Photos pehle se ready hain!'; if(btn) btn.disabled=false; return 0; }
+  setStatus('🤖 Photos ban rahi hain ('+total+') — internet se, thoda sabr karo... zyaada time lage toh Auto Art se bhi video banegi.');
+  let ok=0, done=0, cursor=0;
+  async function worker(){
+    while(cursor<todo.length){
+      const cur=todo[cursor++];
+      const img=await fetchScenePhoto(cur.s,mode);
+      if(img){ cur.s.img=img; cur.s.imgKey=photoKey(cur.s,mode); ok++; }
+      done++;
+      $('imgStatus').textContent='🖼️ Photo '+done+'/'+total+' ho gayi...';
+      if(done===1) drawFrame(0);
+    }
+  }
+  await Promise.all([worker(),worker(),worker()]);
+  if(btn) btn.disabled=false;
+  $('imgStatus').textContent=ok?('✅ '+ok+'/'+total+' photos ready! Ab Preview/Video banao 🎬'):('⚠️ Photos nahi mili (internet check karo) — auto art chalega, video phir bhi banegi.');
   drawFrame(0);
+  return ok;
 }
 $('uploadInput').addEventListener('change',async function(e){
   const files=Array.prototype.slice.call(e.target.files||[]);
@@ -450,7 +498,10 @@ async function play(record){
   const moodSel=$('musicSel').value;
   const mood=moodSel==='auto'?look.music:moodSel;
   let recorder=null, chunks=[];
+  fadeDone=false;
   try{
+    const bgMode=$('bgSourceSel')?$('bgSourceSel').value:'ai';
+    if(bgMode==='ai'||bgMode==='picsum'){ await loadPhotos(bgMode,true); if(my!==session) return; ensureAudio(); }
     startMusic(mood);
     if(record&&$('micCheck').checked){
       const okMic=await attachMic();
@@ -485,6 +536,7 @@ async function play(record){
     if(my!==session) return;
     const el=now-t0;
     if(el>=total){ stopPlayback(false); return; }
+    if(record&&!fadeDone&&total-el<700&&AC&&master){ fadeDone=true; try{ const gv=master.gain; gv.setValueAtTime(gv.value,AC.currentTime); gv.linearRampToValueAtTime(0.25,AC.currentTime+0.6); }catch(e){} }
     drawFrame(el);
     $('progressBar').style.width=(el/total*100)+'%';
     $('playClock').textContent=fmt(el)+' / '+fmt(total);
@@ -540,7 +592,17 @@ $('btnScript').onclick=function(){
   syncScenes(); drawFrame(0);
   setStatus('✨ Script taiyaar hai! Chaho toh lines badal sakte ho.');
 };
-$('btnOnline').onclick=function(){ loadOnlinePhotos(); };
+$('btnPhotos').onclick=function(){
+  const m=$('bgSourceSel').value;
+  if(m==='art'){ setStatus('🎨 Auto Art mode mein photo nahi lagti — AI photo chahiye toh upar "AI Photos" chunno.'); $('imgStatus').textContent='🎨 Auto Art chal raha hai — bina photo ke sundar background aayega.'; return; }
+  if(m==='photo'){ setStatus('📤 "Meri Photo Lagao" se photo chuno — wahi har scene par lagegi.'); return; }
+  loadPhotos(m,false);
+};
+$('bgSourceSel').addEventListener('change',function(){
+  const m=$('bgSourceSel').value, b=$('btnPhotos');
+  b.textContent=m==='ai'?'🤖 AI Photos Banao':(m==='picsum'?'🌐 Online Photos Lao':'🖼️ Photos Load Karo');
+  drawFrame(0);
+});
 $('btnPreview').onclick=function(){ play(false); };
 $('btnRender').onclick=function(){ play(true); };
 $('btnStop').onclick=function(){ if(playing) stopPlayback(true); };
@@ -555,7 +617,7 @@ function onRatioChange(){
   const r=RATIOS[$('ratioSel').value];
   let W=r.w,H=r.h;
   const small=Math.min(window.innerWidth||999,window.innerHeight||999)<640||(navigator.deviceMemory&&navigator.deviceMemory<=4);
-  if(small){ const sc=Math.min(1,960/Math.max(W,H)); W=Math.max(2,Math.round(W*sc/2)*2); H=Math.max(2,Math.round(H*sc/2)*2); }
+  if(small){ const sc=Math.min(1,1280/Math.max(W,H)); W=Math.max(2,Math.round(W*sc/2)*2); H=Math.max(2,Math.round(H*sc/2)*2); }
   canvas.width=W; canvas.height=H;
   $('ratioBadge').textContent=r.label;
   const wrap=$('canvasWrap');
